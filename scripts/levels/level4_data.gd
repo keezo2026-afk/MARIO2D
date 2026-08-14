@@ -35,9 +35,7 @@ const MOVING_PLATFORMS: Array[Dictionary] = [
 	{"from": Vector2i(92, 17), "to": Vector2i(94, 17), "speed": 60},
 	{"from": Vector2i(146, 17), "to": Vector2i(148, 17), "speed": 55},
 ]
-const FALLING_PLATFORMS: Array[Vector2i] = [
-	,
-]
+const FALLING_PLATFORMS: Array[Vector2i] = []
 const CRUSHERS: Array = [
 	{"cell": Vector2i(113, 18), "period": 1.9, "travel": 70},
 	{"cell": Vector2i(115, 18), "period": 2.4, "travel": 70, "phase": 1.0},

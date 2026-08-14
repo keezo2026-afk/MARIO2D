@@ -37,7 +37,18 @@ func _ready() -> void:
 	add_to_group("enemy")
 	anim.sprite_frames = SpriteFactory.make_sprite_frames(_animations())
 	anim.play("hover")
+	contact_area.body_entered.connect(_on_contact)
 	_show_intro()
+
+
+func _on_contact(body: Node2D) -> void:
+	if _dead or state == State.DYING:
+		return
+	if body.is_in_group("player") and body.has_method("hurt_player"):
+		var dir := 1.0
+		if body.global_position.x < global_position.x:
+			dir = -1.0
+		body.hurt_player(1, dir)
 
 
 func _animations() -> Dictionary:
@@ -235,7 +246,7 @@ func _volley(_delta: float) -> void:
 
 func _slam() -> void:
 	global_position.x = _target_x
-	global_position.y = ground_y - 60.0
+	global_position.y = ground_y + 10.0
 	_shake(0.35, 10.0)
 	AudioManager.play_sfx(&"crusher", 0.8)
 	var dirs := [-1.0, 1.0]
@@ -280,7 +291,7 @@ func _sweep(_delta: float) -> void:
 		var player := get_tree().get_first_node_in_group("player")
 		if player:
 			_dir = 1.0 if player.global_position.x > global_position.x else -1.0
-		global_position.y = hover_y
+		global_position.y = ground_y + 10.0
 		AudioManager.play_sfx(&"boss_roar")
 		anim.play("hover")
 	velocity.x = _dir * 430.0

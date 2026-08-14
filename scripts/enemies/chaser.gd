@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends "res://scripts/enemies/enemy.gd"
 ## Vexling: patrols slowly, then charges at the player when they get close.
 ## Loses interest if the player escapes its range.
 

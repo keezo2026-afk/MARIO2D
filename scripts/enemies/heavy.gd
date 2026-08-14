@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends "res://scripts/enemies/enemy.gd"
 ## Golem: slow, massive walker that takes three stomps and deals two hearts
 ## of damage on contact. Found deep in the Obsidian Keep.
 

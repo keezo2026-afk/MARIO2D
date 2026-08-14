@@ -6,6 +6,12 @@ extends Area2D
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	var anim: AnimatedSprite2D = $Anim
+	anim.sprite_frames = SpriteFactory.make_sprite_frames({
+		"closed": {"frames": ["res://assets/sprites/props/door_closed.png"], "fps": 1, "loop": false},
+		"open": {"frames": ["res://assets/sprites/props/door_open.png"], "fps": 1, "loop": false},
+	})
+	anim.play("closed")
 
 
 func _on_body_entered(body: Node2D) -> void:

@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends "res://scripts/enemies/enemy.gd"
 ## Boulderback: armored walker that takes two stomps. The first hit cracks
 ## its shell (it briefly speeds up), the second defeats it.
 

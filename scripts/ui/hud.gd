@@ -51,8 +51,9 @@ func _build_hud() -> void:
 
 	# Gems (top-right)
 	var gems_row := HBoxContainer.new()
-	gems_row.position = Vector2(0, 20)
-	gems_row.alignment = BoxContainer.ALIGNMENT_END
+	gems_row.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	gems_row.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	gems_row.position = Vector2(-160, 20)
 	gems_row.add_theme_constant_override("separation", 10)
 	var gems_hbox := Control.new()
 	gems_hbox.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -186,7 +187,7 @@ func _toggle_pause() -> void:
 	_pause_menu.visible = not paused
 	if not paused:
 		AudioManager.play_sfx(&"click")
-		_pause_menu.get_node_or_null("Panel").call("grab_focus")
+		_pause_menu.call("focus_first")
 
 
 func set_boss_hp(fraction: float) -> void:

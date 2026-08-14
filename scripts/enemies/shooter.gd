@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends "res://scripts/enemies/enemy.gd"
 ## Spore Spitter: stationary enemy that fires projectiles at the player when
 ## it gets close. Defeated with a stomp (approach from above).
 

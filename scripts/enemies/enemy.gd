@@ -84,7 +84,8 @@ func die(kind: String = "hit") -> void:
 	dead = true
 	AudioManager.play_sfx(&"enemy_die" if kind != "stomp" else &"stomp")
 	_spawn_poof()
-	set_deferred("monitoring", false)
+	set_deferred("collision_layer", 0)
+	set_deferred("collision_mask", 0)
 	queue_free()
 
 

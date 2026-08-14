@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends "res://scripts/enemies/enemy.gd"
 ## Duskwing: flying enemy that hovers in a sine-wave pattern around its
 ## spawn point. Stomping it is the only way to defeat it safely.
 

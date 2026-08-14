@@ -8,6 +8,11 @@ var _active := false
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	anim.sprite_frames = SpriteFactory.make_sprite_frames({
+		"inactive": {"frames": ["res://assets/sprites/props/flag_inactive.png"], "fps": 1, "loop": false},
+		"active": {"frames": ["res://assets/sprites/props/flag_active.png", "res://assets/sprites/props/flag_inactive.png"], "fps": 4, "loop": true},
+	})
+	anim.play("inactive")
 
 
 func _on_body_entered(body: Node2D) -> void:

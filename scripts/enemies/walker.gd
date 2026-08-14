@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends "res://scripts/enemies/enemy.gd"
 ## Mossling: basic ground walker that patrols back and forth and turns at
 ## walls and ledges. Defeated with a single stomp.
 

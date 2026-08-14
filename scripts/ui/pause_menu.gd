@@ -5,6 +5,9 @@ var _main_page: Control
 var _options_page: Control
 
 
+var _resume_button: Button
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -44,11 +47,22 @@ func _build_main_page() -> Control:
 	title.add_theme_constant_override("outline_size", 10)
 	box.add_child(title)
 
-	box.add_child(_make_button("Resume", _on_resume))
+	_resume_button = _make_button("Resume", _on_resume)
+	box.add_child(_resume_button)
 	box.add_child(_make_button("Restart Level", _on_restart))
 	box.add_child(_make_button("Options", _on_options))
 	box.add_child(_make_button("Quit to Menu", _on_quit))
 	return page
+
+
+func focus_first() -> void:
+	if _resume_button:
+		_resume_button.grab_focus()
+
+
+func _process(_delta: float) -> void:
+	if visible and Input.is_action_just_pressed("pause"):
+		_on_resume()
 
 
 func _build_options_page() -> Control:

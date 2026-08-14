@@ -33,9 +33,5 @@ const MAP: Array[String] = [
 const MOVING_PLATFORMS: Array[Dictionary] = [
 	{"from": Vector2i(60, 17), "to": Vector2i(63, 17), "speed": 60},
 ]
-const FALLING_PLATFORMS: Array[Vector2i] = [
-	,
-]
-const CRUSHERS: Array = [
-	,
-]
+const FALLING_PLATFORMS: Array[Vector2i] = []
+const CRUSHERS: Array = []

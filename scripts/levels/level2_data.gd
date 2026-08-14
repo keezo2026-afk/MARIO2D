@@ -37,6 +37,4 @@ const MOVING_PLATFORMS: Array[Dictionary] = [
 const FALLING_PLATFORMS: Array[Vector2i] = [
 	Vector2i(50, 15), Vector2i(52, 15), Vector2i(53, 15), Vector2i(51, 12),
 ]
-const CRUSHERS: Array = [
-	,
-]
+const CRUSHERS: Array = []
