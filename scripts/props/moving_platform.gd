@@ -21,10 +21,10 @@ func _physics_process(delta: float) -> void:
 	if _wait > 0.0:
 		_wait -= delta
 		return
-	var points := [_origin + offset_a, _origin + offset_b]
-	var target := points[_target]
-	var to_target := target - global_position
-	var dist := to_target.length()
+	var points: Array[Vector2] = [_origin + offset_a, _origin + offset_b]
+	var target: Vector2 = points[_target]
+	var to_target: Vector2 = target - global_position
+	var dist: float = to_target.length()
 	var step := speed * delta
 	if dist <= step:
 		global_position = target

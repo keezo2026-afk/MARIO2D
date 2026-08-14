@@ -14,6 +14,7 @@ var _pause_ready := false
 
 func _ready() -> void:
 	layer = 10
+	add_to_group("hud")
 	_build_hud()
 	GameManager.hearts_changed.connect(_on_hearts_changed)
 	GameManager.gems_changed.connect(_on_gems_changed)
@@ -115,7 +116,6 @@ func _build_hud() -> void:
 	_boss_bar.min_value = 0.0
 	_boss_bar.max_value = 1.0
 	_boss_bar.value = 1.0
-	_boss_bar.show_percentage = false
 	_boss_bar.fill_mode = TextureProgressBar.FILL_LEFT_TO_RIGHT
 	_boss_bar.texture_progress = _make_bar_texture()
 	boss_box.add_child(_boss_bar)

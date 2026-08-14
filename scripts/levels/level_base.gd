@@ -102,7 +102,8 @@ func _build(data: GDScript) -> void:
 				"=":
 					ground.set_cell(cell, 0, _platform_tile(cell, map))
 
-	# Entities.
+	# Entities. Grounded characters sit one row above the surface, so we
+	# spawn them half a tile lower (their feet then settle on the surface).
 	for y in rows:
 		var row: String = map[y]
 		for x in row.length():
@@ -113,7 +114,8 @@ func _build(data: GDScript) -> void:
 				_spawn_player(Vector2(x, y))
 				continue
 			if ENTITY_SCENES.has(ch):
-				_spawn_entity(ENTITY_SCENES[ch], Vector2(x, y))
+				var grounded := ch in "WASCHcE^"
+				_spawn_entity(ENTITY_SCENES[ch], Vector2(x, y), grounded)
 
 	# Special placements.
 	_spawn_moving_platforms(data)
@@ -171,14 +173,17 @@ func _is_platform(map: Array, cell: Vector2i) -> bool:
 # ---------------------------------------------------------------------------
 func _spawn_player(cell: Vector2i) -> void:
 	player = PLAYER_SCENE.instantiate()
-	player.position = _cell_center(cell)
+	player.position = _cell_center(cell) + Vector2(0, TileDB.TILE_SIZE * 0.5)
 	entities.add_child(player)
 
 
-func _spawn_entity(scene_path: String, cell: Vector2i) -> void:
+func _spawn_entity(scene_path: String, cell: Vector2i, grounded: bool = false) -> void:
 	var scene: PackedScene = load(scene_path)
 	var inst := scene.instantiate()
-	inst.position = _cell_center(cell)
+	var pos := _cell_center(cell)
+	if grounded:
+		pos += Vector2(0, TileDB.TILE_SIZE * 0.5)
+	inst.position = pos
 	entities.add_child(inst)
 
 
@@ -235,7 +240,7 @@ func _set_platform_texture(node: Node, theme: String) -> void:
 
 
 func _set_parallax(px: Parallax2D, theme: String, layer: String, scale: float) -> void:
-	var path := BG_TEXTURES[layer] % theme
+	var path: String = BG_TEXTURES[layer] % theme
 	if not ResourceLoader.exists(path):
 		push_warning("Missing parallax texture: " + path)
 		return

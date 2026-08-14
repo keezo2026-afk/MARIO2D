@@ -24,7 +24,7 @@ func _physics_process(delta: float) -> void:
 	if dead:
 		return
 	if gravity_enabled:
-		velocity.y += get_gravity() * gravity_scale * delta
+		velocity.y += ProjectSettings.get_setting("physics/2d/default_gravity") * gravity_scale * delta
 		velocity.y = minf(velocity.y, 900.0)
 	if hurt_flash > 0.0:
 		hurt_flash -= delta

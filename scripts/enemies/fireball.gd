@@ -8,6 +8,8 @@ var _dir := 1.0
 var _damage := 1
 var _dead := false
 
+@onready var anim: AnimatedSprite2D = $Anim
+
 
 func _ready() -> void:
 	add_to_group("projectile")

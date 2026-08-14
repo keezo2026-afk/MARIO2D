@@ -76,13 +76,14 @@ func _build(atlas_path: String) -> TileSet:
 	ts.add_physics_layer()
 	ts.set_physics_layer_collision_layer(0, 1)
 	ts.set_physics_layer_collision_mask(0, TILE_COLLISION_MASK)
+	# The source must be part of the tileset before per-tile physics exist.
+	ts.add_source(src, 0)
 
 	for c in SOLID_COORDS:
 		_add_physics(src, c, false)
 	for c in PLATFORM_COORDS:
 		_add_physics(src, c, true)
 
-	ts.add_source(src, 0)
 	return ts
 
 
@@ -91,10 +92,11 @@ func _add_physics(src: TileSetAtlasSource, coords: Vector2i, one_way: bool) -> v
 	if td == null:
 		return
 	td.add_collision_polygon(0)
-	var half := float(TILE_SIZE)
+	# Tile collision polygons use center-origin local coordinates.
+	var half := float(TILE_SIZE) * 0.5
 	td.set_collision_polygon_points(0, 0, PackedVector2Array([
-		Vector2(0, 0), Vector2(half, 0), Vector2(half, half), Vector2(0, half),
+		Vector2(-half, -half), Vector2(half, -half), Vector2(half, half), Vector2(-half, half),
 	]))
 	if one_way:
-		td.set_collision_polygon_one_way(0, true)
-		td.set_collision_polygon_one_way_margin(0, 4.0)
+		td.set_collision_polygon_one_way(0, 0, true)
+		td.set_collision_polygon_one_way_margin(0, 0, 4.0)

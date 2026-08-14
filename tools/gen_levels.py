@@ -39,7 +39,7 @@ def build(theme, cols, rows, ground_y, fn):
         for x in range(x0, x1):
             for y in range(top, rows):
                 solid(x, y)
-    def lava(x0, x1, y0=22, y1=24):
+    def lava(x0, x1, y0=21, y1=24):
         for x in range(x0, x1):
             for y in range(y0, y1):
                 put(x, y, "~")
@@ -199,11 +199,11 @@ def level3(g, put, ground, solid, carve, plat, lava, cols, rows, gy):
     ground(34, 40, 20)
     ground(40, 52, 17)             # raised causeway
     ground(52, 58, 20)
-    carve(52, 58, 23)              # lava channel
+    carve(52, 58)                  # lava channel (bottomless)
     lava(52, 58)
     ground(58, 74, 20)
     ground(74, 90, 20)
-    carve(90, 96, 23)              # lava channel
+    carve(90, 96)                  # lava channel (bottomless)
     lava(90, 96)
     ground(96, 110, 20)
     ground(110, 126, 20)
@@ -267,19 +267,19 @@ def level4(g, put, ground, solid, carve, plat, lava, cols, rows, gy):
     ground(16, 20, 20)
     ground(20, 34, 20)
     ground(34, 40, 20)
-    carve(34, 40, 23)              # lava shaft
+    carve(34, 40)                  # lava shaft (bottomless)
     lava(34, 40)
     ground(40, 54, 20)
     ground(54, 58, 20)
     ground(58, 74, 20)
     ground(74, 90, 20)
-    carve(90, 96, 23)              # lava shaft 2
+    carve(90, 96)                  # lava shaft 2 (bottomless)
     lava(90, 96)
     ground(96, 112, 20)
     carve(112, 116, 22)            # crusher corridor dip
     ground(116, 130, 20)
     ground(130, 144, 20)
-    carve(144, 150, 23)            # final lava shaft
+    carve(144, 150)                # final lava shaft (bottomless)
     lava(144, 150)
     ground(150, cols, 20)
 
@@ -367,7 +367,7 @@ LEVELS = [
          {"from": (60, 17), "to": (60, 11), "speed": 55, "wait": 0.4},
          {"from": (76, 14), "to": (76, 19), "speed": 55, "wait": 0.4},
      ],
-     "falling": [(50, 15), (52, 15), (53, 15), (51, 12)], "crushers": []},
+     "falling": [(50, 17), (52, 17), (53, 17)], "crushers": []},
     {"theme": "foundry", "cols": 156, "rows": 26, "ground_y": 20, "fn": level3,
      "moving": [
          {"from": (17, 17), "to": (20, 17), "speed": 60},
@@ -391,6 +391,31 @@ LEVELS = [
          {"cell": (115, 18), "period": 2.4, "travel": 70, "phase": 1.0},
      ]},
 ]
+
+
+GROUNDED = "PWASCHcE^"
+
+
+def auto_ground(g, cols, rows):
+    """Move grounded entities so they sit exactly one row above the surface
+    below them (or leave them if already within one row)."""
+    for y in range(rows):
+        for x in range(cols):
+            if g[y][x] not in GROUNDED:
+                continue
+            # find nearest surface below within 6 rows
+            surface = None
+            for yy in range(y + 1, min(y + 7, rows)):
+                if g[yy][x] in "#=":
+                    surface = yy
+                    break
+            if surface is None:
+                continue
+            if y >= surface - 1:
+                continue
+            ch = g[y][x]
+            g[y][x] = "."
+            g[surface - 1][x] = ch
 
 
 def validate(g, cols, rows, name):
@@ -423,6 +448,7 @@ def main():
     for i, L in enumerate(LEVELS, start=1):
         cols, rows, gy = L["cols"], L["rows"], L["ground_y"]
         g = build(L["theme"], cols, rows, gy, L["fn"])
+        auto_ground(g, cols, rows)
         ok, counts = validate(g, cols, rows, f"level{i}")
         if not ok:
             raise SystemExit(f"Level {i} failed validation")

@@ -35,6 +35,6 @@ const MOVING_PLATFORMS: Array[Dictionary] = [
 	{"from": Vector2i(76, 14), "to": Vector2i(76, 19), "speed": 55, "wait": 0.4},
 ]
 const FALLING_PLATFORMS: Array[Vector2i] = [
-	Vector2i(50, 15), Vector2i(52, 15), Vector2i(53, 15), Vector2i(51, 12),
+	Vector2i(50, 17), Vector2i(52, 17), Vector2i(53, 17),
 ]
 const CRUSHERS: Array = []
