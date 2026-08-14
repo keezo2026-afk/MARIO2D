@@ -33,8 +33,10 @@ Warlock**, across four worlds and one final boss fight.
 - **Controls**: A/D or arrows to move, Space/W/Up/Z/X or gamepad A to
   jump, Esc/P or Start to pause, R to restart
 - **Presentation**: 1920×1080 (stretchable), pixel-perfect camera zoom,
-  parallax backgrounds per world, chiptune music + SFX (procedurally
-  synthesized), particle effects (dust, stomp poofs, explosions, lava)
+  parallax backgrounds per world plus a seamless 32-bit style tiled
+  ember-dusk sky (boss arena + menu, slow ambient drift), chiptune
+  music + SFX (procedurally synthesized), particle effects (dust,
+  stomp poofs, explosions, lava)
 
 ## System requirements
 

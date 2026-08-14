@@ -81,17 +81,23 @@ call `take_hit(n, dir, "stomp")`.
 - Vulnerable **only** in `DAZED` (after its ground slam).
 - Phase 2 at ≤16 HP (enraged volleys, ember rain, spawns 2 Vexlings),
   Phase 3 at ≤8 HP (inferno: faster everything + ground sweep).
-- Arena: `boss_arena.tscn` + `boss_arena.gd` (28×26 tiles, walls + 3 platforms).
+- Arena: `boss_arena.tscn` + `boss_arena.gd` (28×26 tiles, walls + 3
+  platforms) with the tiled `emberdusk` parallax backdrop
+  (`BG_THEME` / `BG_AUTOSCROLL` constants in `boss_arena.gd`).
+- Levels can override their background independently of the tile theme:
+  add `const BG_THEME := "emberdusk"` to a `level{N}_data.gd` script.
 
 ## Asset pipeline
 
 All assets are reproducible from `tools/`:
 
-```
+```text
 python3 tools/gen_levels.py      # level maps -> scripts/levels/*.gd
 python3 tools/sprites_gen.py     # procedural pixel sprites (player, enemies,
                                  #   boss, props, effects, UI) -> assets/sprites/
 python3 tools/tiles_bg_gen.py    # tile atlases + parallax backgrounds
+python3 tools/parallax_gen.py    # 32-bit style tiled parallax set
+                                 #   ("emberdusk") + previews
 python3 tools/audio_gen.py       # chiptune music + SFX (WAV) -> assets/audio/
 ```
 
@@ -100,7 +106,12 @@ python3 tools/audio_gen.py       # chiptune music + SFX (WAV) -> assets/audio/
 - Tile atlases are 256×256 (8×8 grid of 32 px tiles); layout is defined in
   `scripts/autoload/tile_db.gd` (row 0 ground, row 1 platforms, row 2 props).
 - Parallax layers are 960×540 (one camera-view at zoom 2), repeated by
-  `Parallax2D.repeat_size`.
+  `Parallax2D.repeat_size`. The `emberdusk` set (`tools/parallax_gen.py`)
+  is *seamlessly tileable*: features are folded modulo the tile size, and
+  gradients use Bayer-ordered dithering for a high-color "32-bit" look.
+  Layers are translucent (far sky → mid mountains → near spires) and get a
+  slow `Parallax2D.autoscroll` drift in the boss arena; the main menu pans
+  them infinitely with `fposmod`.
 - Audio: 16-bit 44.1 kHz mono WAV. Music loops; SFX are pooled
   (`AudioManager`, 12 players) on the `Music`/`SFX` buses.
 

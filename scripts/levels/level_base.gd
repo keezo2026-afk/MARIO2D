@@ -63,6 +63,10 @@ func _load_data() -> GDScript:
 # ---------------------------------------------------------------------------
 func _build(data: GDScript) -> void:
 	var theme: String = data.THEME
+	# Levels may override the background theme independently of the tile
+	# theme (e.g. const BG_THEME := "emberdusk" in the level data script).
+	var consts: Dictionary = data.get_script_constant_map()
+	var bg_theme: String = consts.get("BG_THEME", theme)
 	var map: Array = data.MAP
 	var rows: int = map.size()
 	var cols: int = 0
@@ -70,9 +74,9 @@ func _build(data: GDScript) -> void:
 		cols = maxi(cols, row.length())
 
 	# Background parallax layers.
-	_set_parallax(parallax_far, theme, "far", 0.15)
-	_set_parallax(parallax_mid, theme, "mid", 0.3)
-	_set_parallax(parallax_near, theme, "near", 0.6)
+	_set_parallax(parallax_far, bg_theme, "far", 0.15)
+	_set_parallax(parallax_mid, bg_theme, "mid", 0.3)
+	_set_parallax(parallax_near, bg_theme, "near", 0.6)
 
 	# Terrain.
 	var ts: TileSet = TileDB.get_tileset(theme)

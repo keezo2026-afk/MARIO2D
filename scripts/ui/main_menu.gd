@@ -4,6 +4,7 @@ extends Control
 var _title: Label
 var _t := 0.0
 var _options: Control
+var _bg_sprites: Array = []  # [[far_a, far_b, speed], [mid_a, mid_b, speed]]
 
 
 func _ready() -> void:
@@ -14,18 +15,25 @@ func _ready() -> void:
 
 
 func _build_background() -> void:
-	var bg := Sprite2D.new()
-	bg.texture = load("res://assets/backgrounds/grassland_far.png") if ResourceLoader.exists("res://assets/backgrounds/grassland_far.png") else null
-	bg.centered = false
-	bg.scale = Vector2(2, 2)
-	bg.modulate = Color(1, 1, 1, 0.85)
-	add_child(bg)
-	var bg2 := Sprite2D.new()
-	bg2.texture = load("res://assets/backgrounds/grassland_mid.png") if ResourceLoader.exists("res://assets/backgrounds/grassland_mid.png") else null
-	bg2.centered = false
-	bg2.scale = Vector2(2, 2)
-	bg2.modulate = Color(1, 1, 1, 0.7)
-	add_child(bg2)
+	# "emberdusk" — the 32-bit style tiled parallax set. Two sprite copies
+	# per layer pan continuously; because the tiles wrap seamlessly, the
+	# fposmod hand-off between the copies is invisible.
+	for layer_data in [
+		["emberdusk_far.png", Color(1, 1, 1, 0.9), 5.0],
+		["emberdusk_mid.png", Color(1, 1, 1, 0.75), 12.0],
+	]:
+		var pair: Array = []
+		for i in 2:
+			var bg := Sprite2D.new()
+			var path := "res://assets/backgrounds/" + layer_data[0]
+			bg.texture = load(path) if ResourceLoader.exists(path) else null
+			bg.centered = false
+			bg.scale = Vector2(2, 2)
+			bg.modulate = layer_data[1]
+			add_child(bg)
+			pair.append(bg)
+		pair.append(layer_data[2])
+		_bg_sprites.append(pair)
 	var dim := ColorRect.new()
 	dim.color = Color(0.03, 0.05, 0.1, 0.35)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -87,6 +95,14 @@ func _process(delta: float) -> void:
 	_t += delta
 	var s := 1.0 + sin(_t * 1.8) * 0.012
 	_title.scale = Vector2(s, s)
+	for pair in _bg_sprites:
+		var a: Sprite2D = pair[0]
+		var b: Sprite2D = pair[1]
+		var speed: float = pair[2]
+		var width := 960.0 * a.scale.x
+		var off := -fposmod(_t * speed, width)
+		a.position.x = off
+		b.position.x = off + width
 
 
 func _on_play() -> void:

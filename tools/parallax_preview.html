@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberdusk — 32-bit tiled parallax preview</title>
+<style>
+  :root { --hint: rgba(255, 205, 140, 0.9); }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: #0a0620; overflow: hidden; }
+  body {
+    font-family: "Courier New", ui-monospace, monospace;
+    user-select: none; -webkit-user-select: none;
+  }
+  .layer {
+    position: absolute; inset: 0;
+    background-repeat: repeat-x;
+    background-size: auto 100%;
+    will-change: transform;
+  }
+  .layer[data-layer="far"]  { background-image: url("../assets/backgrounds/emberdusk_far.png"); }
+  .layer[data-layer="mid"]  { background-image: url("../assets/backgrounds/emberdusk_mid.png"); }
+  .layer[data-layer="near"] { background-image: url("../assets/backgrounds/emberdusk_near.png"); }
+
+  .hud {
+    position: fixed; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: space-between;
+    padding: 18px 22px;
+  }
+  .title { text-align: center; }
+  .title h1 {
+    margin: 0; font-size: clamp(20px, 3.2vw, 34px); letter-spacing: 0.35em;
+    color: #ffd08c; text-shadow: 0 0 18px #ff7a3c, 0 3px 0 #2a0f14;
+  }
+  .title p { margin: 6px 0 0; font-size: 13px; color: var(--hint); letter-spacing: 0.12em; }
+  .hint {
+    background: rgba(10, 6, 28, 0.55); border: 1px solid rgba(255, 170, 90, 0.35);
+    border-radius: 8px; padding: 8px 16px; font-size: 13px; color: var(--hint);
+    letter-spacing: 0.08em; text-align: center;
+  }
+  .controls {
+    pointer-events: auto; position: fixed; top: 14px; right: 14px;
+    display: flex; gap: 8px;
+  }
+  .controls button {
+    font: inherit; font-size: 12px; letter-spacing: 0.1em; cursor: pointer;
+    color: #ffd08c; background: rgba(16, 9, 34, 0.75);
+    border: 1px solid rgba(255, 170, 90, 0.5); border-radius: 6px; padding: 6px 12px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .controls button:hover { background: rgba(60, 26, 40, 0.85); }
+  .controls button.off { color: #8a7fa6; border-color: rgba(140, 130, 180, 0.35); }
+</style>
+</head>
+<body>
+  <div class="layer" data-layer="far"></div>
+  <div class="layer" data-layer="mid"></div>
+  <div class="layer" data-layer="near"></div>
+
+  <div class="controls">
+    <button data-toggle="far">FAR</button>
+    <button data-toggle="mid">MID</button>
+    <button data-toggle="near">NEAR</button>
+  </div>
+
+  <div class="hud">
+    <div class="title">
+      <h1>EMBERDUSK</h1>
+      <p>32-BIT TILED PARALLAX &middot; seamless repeat-x</p>
+    </div>
+    <div class="hint">move the mouse to shift the layers &nbsp;&middot;&nbsp; hold &larr; / &rarr; to walk &nbsp;&middot;&nbsp; toggle layers with the buttons</div>
+  </div>
+
+<script>
+(() => {
+  // Scroll factors match the in-game Parallax2D setup
+  // (far 0.12 / mid 0.25 / near 0.5 relative depth).
+  const LAYERS = [
+    { el: document.querySelector('.layer[data-layer="far"]'),  factor: 0.12, drift: 5 },
+    { el: document.querySelector('.layer[data-layer="mid"]'),  factor: 0.25, drift: 12 },
+    { el: document.querySelector('.layer[data-layer="near"]'), factor: 0.5,  drift: 0 },
+  ];
+  const AMBIENT_MOUSE = 46;      // px of parallax from the pointer, near layer
+  const WALK_SPEED = 260;        // px/s of "walking", near layer
+  const SMOOTH = 6.0;            // exponential smoothing
+
+  let mouseX = 0;                // -1..1 from pointer
+  let walk = 0;                  // -1, 0, 1 while arrows held
+  let offset = [0, 0, 0];
+  let last = performance.now();
+
+  function ease(t) { return t * t * (3 - 2 * t); }
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    for (let i = 0; i < LAYERS.length; i++) {
+      const L = LAYERS[i];
+      const target =
+        mouseX * AMBIENT_MOUSE * L.factor * 3 +
+        -walk * WALK_SPEED * L.factor +
+        L.drift * now / 1000;           // ambient cloud drift (far/mid)
+      offset[i] += (target - offset[i]) * Math.min(1, SMOOTH * dt);
+      L.el.style.transform = `translate3d(${offset[i].toFixed(2)}px, 0, 0)`;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  addEventListener('pointermove', (e) => {
+    mouseX = ease((e.clientX / innerWidth) * 2 - 1) * -1;
+  });
+  addEventListener('pointerleave', () => { mouseX = 0; });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'a') walk = 1;
+    if (e.key === 'ArrowRight' || e.key === 'd') walk = -1;
+  });
+  addEventListener('keyup', (e) => {
+    if (['ArrowLeft', 'a', 'ArrowRight', 'd'].includes(e.key)) walk = 0;
+  });
+
+  document.querySelectorAll('.controls button').forEach((b) => {
+    b.addEventListener('click', () => {
+      b.classList.toggle('off');
+      const on = !b.classList.contains('off');
+      document.querySelector(`.layer[data-layer="${b.dataset.toggle}"]`).style.display = on ? '' : 'none';
+    });
+  });
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
