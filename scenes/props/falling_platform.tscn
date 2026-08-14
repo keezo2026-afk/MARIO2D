@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/props/falling_platform.gd" id="1_fallplat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/platform_grassland.png" id="2_fallplat"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(64, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
+size = Vector2(64, 10)
+
+[node name="FallingPlatform" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 2
+one_way_collision = true
+script = ExtResource("1_fallplat")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_fallplat")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Area" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="AreaShape" type="CollisionShape2D" parent="Area"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_area")

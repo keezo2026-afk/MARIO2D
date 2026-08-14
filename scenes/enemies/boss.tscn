@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/boss.gd" id="1_boss"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(56, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_contact"]
+size = Vector2(62, 86)
+
+[node name="EmberBoss" type="CharacterBody2D"]
+collision_layer = 64
+collision_mask = 3
+z_index = 20
+script = ExtResource("1_boss")
+
+[node name="Anim" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -50)
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -50)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Contact" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 2
+
+[node name="ContactShape" type="CollisionShape2D" parent="Contact"]
+position = Vector2(0, -50)
+shape = SubResource("RectangleShape2D_contact")
