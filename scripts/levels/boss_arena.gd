@@ -6,6 +6,12 @@ const BOSS_SCENE := preload("res://scenes/enemies/boss.tscn")
 const HUD_SCENE := preload("res://scenes/ui/hud.tscn")
 
 const THEME := "fortress"
+const BG_THEME := "emberdusk"
+const BG_AUTOSCROLL := {  # slow ambient drift so the dusk sky feels alive
+	"far": Vector2(5, 0),
+	"mid": Vector2(11, 0),
+	"near": Vector2(0, 0),
+}
 const COLS := 28
 const ROWS := 26
 const GROUND_Y := 20
@@ -34,12 +40,13 @@ func _build_background() -> void:
 
 
 func _set_parallax(px: Parallax2D, layer: String, scale: float) -> void:
-	var path := "res://assets/backgrounds/%s_%s.png" % [THEME, layer]
+	var path := "res://assets/backgrounds/%s_%s.png" % [BG_THEME, layer]
 	if not ResourceLoader.exists(path):
 		push_warning("Missing parallax texture: " + path)
 		return
 	px.scroll_scale = Vector2(scale, scale)
 	px.repeat_size = Vector2(960, 540)
+	px.autoscroll = BG_AUTOSCROLL.get(layer, Vector2.ZERO)
 	var spr := px.get_node_or_null("Sprite")
 	if spr:
 		spr.texture = load(path)
