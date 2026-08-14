@@ -1,0 +1,8 @@
+# Godot
+.godot/
+*.import
+export/
+bin/
+# Tooling scratch
+tools/raw/
+*.log

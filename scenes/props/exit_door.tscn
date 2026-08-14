@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/props/exit_door.gd" id="1_door"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
+size = Vector2(30, 60)
+
+[node name="ExitDoor" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_door")
+
+[node name="Anim" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -28)
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_area")

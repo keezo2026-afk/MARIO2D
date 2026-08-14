@@ -1,0 +1,76 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(20, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(18, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(18, 28)
+
+[sub_resource type="CPUParticles2D" id="CPUParticles2D_dust"]
+amount = 8
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 45.0
+gravity = Vector2(0, -50)
+initial_velocity_min = 25.0
+initial_velocity_max = 70.0
+scale_amount_min = 2.0
+scale_amount_max = 3.5
+color = Color(0.82, 0.77, 0.66, 0.55)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 69
+script = ExtResource("1_player")
+
+[node name="Anim" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -15)
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="StompArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 68
+monitorable = false
+
+[node name="StompShape" type="CollisionShape2D" parent="StompArea"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_feet")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 40
+monitorable = false
+
+[node name="HurtShape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="PickupArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="PickupShape" type="CollisionShape2D" parent="PickupArea"]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(0, -30)
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+position = Vector2(0, -2)
+emitting = false
+texture_filter = 1

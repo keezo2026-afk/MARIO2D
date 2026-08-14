@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/props/spikes.gd" id="1_spikes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/spikes.png" id="2_spikes"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
+size = Vector2(30, 14)
+
+[node name="Spikes" type="Area2D"]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_spikes")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("2_spikes")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_area")
